@@ -69,3 +69,25 @@ if ($null -ne $item -and -not $item.deleted -and -not $item.dead) {
 function Get-TopStories {
     return Get-Stories -Type "top" -Limit 10
 }
+
+
+# users! for search.ps1 and profile.ps1
+function Get-HNUser {
+    param(
+        [string]$Username
+    )
+
+    $user = Invoke-HNRequest -Endpoint "user/$Username"
+
+    if ($null -eq $user -or $user.dead) {
+        return $null
+    }
+
+    return [PSCustomObject]@{
+        Username    = $user.id
+        Karma       = $user.karma
+        Created     = $user.created
+        About       = $user.about
+        Submissions = $user.submitted
+    }
+}
