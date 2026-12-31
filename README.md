@@ -1,2 +1,26 @@
 # Hacker News For PowerShell
-A Hacker News client made for PowerShell, powered by  API and https requests.
+
+so this is a little client for Hacker News made on powershell, runs straight in your temrinal
+
+# what can it do? 
+
+**home**: check out top stories 
+**new stories**: see whats new  
+**ask hn**: what people are asking 
+**Show HN**: cool stuff people are building (like this fire client :D) 
+**jobs**: let's not talk about that...
+**search**: search across hacker news with  algolia api 
+**profile**: search users and their karma (e.g. pg)
+**credits**: uhmm... credits? 
+
+# getting started 
+
+clone the repo: 
+``` 
+git clone https://github.com/extonz/hackernews-for-powershell.git
+cd "HackerNews for powershell"
+```
+then run: 
+```
+.\main.ps1
+```

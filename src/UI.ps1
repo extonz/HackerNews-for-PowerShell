@@ -8,7 +8,7 @@ function Show-MainMenu {
         "Jobs"
         "Search"
         "Profile"
-        "Settings"
+        "Credits"
         "Exit"
     )
 

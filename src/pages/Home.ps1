@@ -17,7 +17,7 @@ Write-Host " Posted by $($post.Author)" -ForegroundColor DarkGray
 Write-Host ""
 Write-Host " $($post.Title)" -ForegroundColor White
 Write-Host ""
-Write-Host " ▲ $($post.Score) points    $($post.Comments) comments" -ForegroundColor Yellow
+Write-Host " $($post.Score) points    $($post.Comments) comments" -ForegroundColor Yellow
 Write-Host ""
 Write-Host " $($post.Url)" -ForegroundColor Cyan
 Write-Host ""

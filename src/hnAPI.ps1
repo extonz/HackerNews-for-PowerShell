@@ -91,3 +91,55 @@ function Get-HNUser {
         Submissions = $user.submitted
     }
 }
+
+
+# search (algolia api)
+
+$script:HNSearchBaseUrl = "https://hn.algolia.com/api/v1"
+
+function Search-HN {
+    param(
+        [string]$Query,
+        [string]$Tags = "story",
+        [int]$Limit = 10,
+        [switch]$SortByDate
+    )
+
+    $encodedQuery = [uri]::EscapeDataString($Query)
+    $encodedTags = [uri]::EscapeDataString($Tags)
+
+    $endpoint = if ($SortByDate) {
+        "search_by_date"
+    }
+    else {
+        "search"
+    }
+
+   $uri = "$script:HNSearchBaseUrl/${endpoint}?query=$encodedQuery&tags=$Tags&hitsPerPage=$Limit"
+    Write-Host "reqsting: $uri" -ForegroundColor DarkGray
+    try {
+        $response = Invoke-RestMethod -Uri $uri -Method Get -TimeoutSec 15
+
+        $results = foreach ($hit in $response.hits) {
+            [PSCustomObject]@{
+                Id       = $hit.objectID
+                Title    = $hit.title
+                Author   = $hit.author
+                Score    = $hit.points
+                Comments = $hit.num_comments
+                Url      = $hit.url
+                Time     = $hit.created_at
+                HNUrl    = "https://news.ycombinator.com/item?id=$($hit.objectID)"
+            }
+        }
+
+        return [PSCustomObject]@{
+            Total   = $response.nbHits
+            Results = @($results)
+        }
+    }
+    catch {
+        Write-Host "HN Search API error: $($_.Exception.Message)" -ForegroundColor Red
+        return $null
+    }
+}
