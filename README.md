@@ -24,3 +24,11 @@ then run:
 ```
 .\main.ps1
 ```
+
+# built with
+
+PowerShell
+Hacker News API
+Algolia HN Search API
+
+# thats pretty much it...
