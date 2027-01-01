@@ -1,3 +1,5 @@
+![Screenshot](Screenshot_2027-01-01-22-06-42-
+003_com.lemon.lvoverseas-edit.jpg)
 # Hacker News For PowerShell
 
 so this is a little client for Hacker News made on powershell, runs straight in your temrinal
